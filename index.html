@@ -1,0 +1,1497 @@
+```html
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>শিক্ষা বোর্ড বাংলাদেশ — পাবলিক রেজাল্ট পোর্টাল</title>
+
+  <!-- Google Fonts: Hind Siliguri (Bengali) & Inter (English / Numbers) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@400;500;600;700&family=Inter:wght@400;500;600;700&display=swap"
+    rel="stylesheet"
+  />
+
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+
+  <style>
+    :root {
+      --bd-green-primary: #0b5d34;
+      --bd-green-dark: #064424;
+      --bd-gold: #d4af37;
+    }
+
+    body {
+      font-family: 'Hind Siliguri', 'Inter', sans-serif;
+      background-color: #f0f4f2;
+      color: #1f2937;
+    }
+
+    .font-num {
+      font-family: 'Inter', 'Hind Siliguri', sans-serif;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .header-gradient {
+      background: linear-gradient(160deg, #064424 0%, #0b5d34 65%, #074c29 100%);
+      border-bottom: 4px solid var(--bd-gold);
+    }
+
+    .table-scroll::-webkit-scrollbar {
+      height: 6px;
+      width: 6px;
+    }
+    .table-scroll::-webkit-scrollbar-track {
+      background: #f1f5f9;
+      border-radius: 999px;
+    }
+    .table-scroll::-webkit-scrollbar-thumb {
+      background: #94a3b8;
+      border-radius: 999px;
+    }
+
+    @media print {
+      body {
+        background: #ffffff !important;
+      }
+      .no-print {
+        display: none !important;
+      }
+      .print-card {
+        box-shadow: none !important;
+        border: 1px solid #cbd5e1 !important;
+        margin: 0 !important;
+        max-width: 100% !important;
+        border-radius: 0 !important;
+      }
+      .table-scroll {
+        overflow: visible !important;
+      }
+      .header-gradient,
+      .print-green-header {
+        -webkit-print-color-adjust: exact !important;
+        print-color-adjust: exact !important;
+      }
+    }
+  </style>
+</head>
+<body class="min-h-screen flex flex-col">
+
+  <!-- HEADER -->
+  <header class="header-gradient text-white shadow-lg">
+    <div class="max-w-5xl mx-auto px-4 py-5 sm:py-7 text-center">
+      <div class="inline-flex items-center justify-center mb-2.5">
+        <svg class="w-14 h-14 sm:w-16 sm:h-16 drop-shadow-md" viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg" aria-label="Bangladesh Education Board Emblem">
+          <circle cx="50" cy="50" r="47" fill="#ffffff" stroke="#d4af37" stroke-width="3"/>
+          <circle cx="50" cy="50" r="40" fill="#0b5d34" stroke="#064424" stroke-width="1.5"/>
+          <circle cx="50" cy="50" r="32" fill="#ffffff" stroke="#d4af37" stroke-width="1.5"/>
+          <polygon points="50,22 75,68 25,68" fill="#0b5d34" stroke="#064424" stroke-width="1.5"/>
+          <circle cx="50" cy="52" r="10" fill="#d92626"/>
+          <rect x="44" y="69" width="12" height="5" rx="1" fill="#d4af37"/>
+        </svg>
+      </div>
+
+      <p class="text-[#f3d36b] text-xs sm:text-sm font-medium tracking-wide">
+        গণপ্রজাতন্ত্রী বাংলাদেশ সরকার • শিক্ষা মন্ত্রণালয়
+      </p>
+      <h1 class="text-xl sm:text-3xl font-bold leading-snug tracking-tight mt-0.5">
+        শিক্ষা বোর্ড বাংলাদেশ — পাবলিক রেজাল্ট পোর্টাল
+      </h1>
+      <p class="text-emerald-100/90 text-xs sm:text-sm mt-1">
+        HSC, SSC ও JSC পরীক্ষা (২০২০–২০২৬) • সকল ১১টি বোর্ড
+      </p>
+
+      <div class="mt-4 flex flex-wrap items-center justify-center gap-2 no-print">
+        <span
+          id="cloudStatusPill"
+          class="px-3 py-1.5 rounded-lg text-xs font-bold bg-white/10 text-emerald-100 border border-white/25 backdrop-blur-sm"
+        >
+          ক্লাউড সিঙ্ক যাচাই হচ্ছে...
+        </span>
+
+        <button
+          id="headerAdminLoginBtn"
+          onclick="openPinModal()"
+          class="px-5 py-1.5 rounded-lg text-sm font-medium bg-white/10 hover:bg-white/20 border border-white/30 backdrop-blur-sm transition active:scale-95 shadow-sm"
+        >
+          Admin Login
+        </button>
+
+        <span
+          id="adminActiveBadge"
+          class="hidden px-4 py-1.5 rounded-lg text-xs sm:text-sm font-bold bg-amber-400 text-amber-950 shadow-sm"
+        >
+          অ্যাডমিন সক্রিয়
+        </span>
+        <button
+          id="headerLockBtn"
+          onclick="lockAdminPanel()"
+          class="hidden px-4 py-1.5 rounded-lg text-xs sm:text-sm font-bold bg-red-600 hover:bg-red-700 text-white shadow-sm transition active:scale-95"
+        >
+          লক করুন
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- ADMIN NAVIGATION BAR -->
+  <nav id="adminNavBar" class="hidden max-w-5xl w-full mx-auto px-3 sm:px-6 pt-4 no-print">
+    <div class="bg-white rounded-2xl shadow-sm border border-gray-200 p-2.5 flex flex-wrap gap-2">
+      <button onclick="switchAdminTab('submit')" data-tab="submit" class="admin-tab-btn px-3.5 py-2 rounded-lg text-xs sm:text-sm font-bold transition">
+        রেজাল্ট সাবমিট / এডিট
+      </button>
+      <button onclick="switchAdminTab('list')" data-tab="list" class="admin-tab-btn px-3.5 py-2 rounded-lg text-xs sm:text-sm font-bold transition">
+        সকল রেজাল্ট তালিকা
+      </button>
+      <button onclick="switchAdminTab('backup')" data-tab="backup" class="admin-tab-btn px-3.5 py-2 rounded-lg text-xs sm:text-sm font-bold transition">
+        JSON / CSV ব্যাকআপ
+      </button>
+      <button onclick="switchAdminTab('pin')" data-tab="pin" class="admin-tab-btn px-3.5 py-2 rounded-lg text-xs sm:text-sm font-bold transition">
+        PIN পরিবর্তন
+      </button>
+      <button onclick="showPublicSearch()" class="px-3.5 py-2 rounded-lg text-xs sm:text-sm font-bold bg-gray-100 text-gray-800 hover:bg-gray-200 border border-gray-300 transition">
+        পাবলিক ভিউ দেখুন
+      </button>
+    </div>
+  </nav>
+
+  <!-- MAIN CONTAINER -->
+  <main class="flex-1 w-full max-w-5xl mx-auto px-3 sm:px-6 py-4 sm:py-6">
+
+    <div id="statusBanner" class="hidden mb-4 rounded-xl border border-emerald-200 bg-emerald-50 px-4 py-2.5 text-sm font-medium text-[#0b5d34] flex items-center justify-between gap-3 no-print">
+      <span id="statusBannerText">অ্যাডমিন প্যানেল আনলক হয়েছে।</span>
+      <button onclick="hideStatusBanner()" class="text-[#0b5d34] hover:bg-emerald-100 rounded-md px-2 py-0.5 font-bold text-base leading-none" aria-label="Close">×</button>
+    </div>
+
+    <!-- 1. PUBLIC RESULT SEARCH VIEW -->
+    <section id="searchView" class="max-w-xl mx-auto">
+      <div class="bg-white rounded-2xl shadow-md border border-gray-200 overflow-hidden">
+        <div class="bg-[#0b5d34] text-white px-5 py-3.5 text-center">
+          <h2 class="text-base sm:text-lg font-bold leading-snug">
+            বোর্ড রেজাল্ট যাচাইকরণ (HSC / SSC / JSC • ২০২০-২০২৬)
+          </h2>
+        </div>
+
+        <form id="resultSearchForm" class="p-4 sm:p-6 space-y-4">
+          <div>
+            <label for="searchExam" class="block text-sm font-bold text-gray-700 mb-1">পরীক্ষা (Examination)</label>
+            <select id="searchExam" required class="w-full rounded-xl border border-gray-300 bg-white px-3.5 py-2.5 text-sm focus:border-[#0b5d34] focus:ring-2 focus:ring-emerald-200 outline-none">
+              <option value="HSC">HSC / আলিম / সমমান</option>
+              <option value="SSC">SSC / দাখিল / সমমান</option>
+              <option value="JSC">JSC / জেডিসি</option>
+            </select>
+          </div>
+
+          <div>
+            <label for="searchYear" class="block text-sm font-bold text-gray-700 mb-1">বছর (Year)</label>
+            <select id="searchYear" required class="w-full rounded-xl border border-gray-300 bg-white px-3.5 py-2.5 text-sm font-num focus:border-[#0b5d34] focus:ring-2 focus:ring-emerald-200 outline-none">
+              <option value="2026">2026</option>
+              <option value="2025">2025</option>
+              <option value="2024">2024</option>
+              <option value="2023">2023</option>
+              <option value="2022">2022</option>
+              <option value="2021">2021</option>
+              <option value="2020">2020</option>
+            </select>
+          </div>
+
+          <div>
+            <label for="searchBoard" class="block text-sm font-bold text-gray-700 mb-1">বোর্ড (Board)</label>
+            <select id="searchBoard" required class="w-full rounded-xl border border-gray-300 bg-white px-3.5 py-2.5 text-sm focus:border-[#0b5d34] focus:ring-2 focus:ring-emerald-200 outline-none">
+              <option value="Dhaka">Dhaka</option>
+              <option value="Chattogram">Chattogram</option>
+              <option value="Rajshahi">Rajshahi</option>
+              <option value="Cumilla">Cumilla</option>
+              <option value="Sylhet">Sylhet</option>
+              <option value="Barishal">Barishal</option>
+              <option value="Dinajpur">Dinajpur</option>
+              <option value="Jashore">Jashore</option>
+              <option value="Mymensingh">Mymensingh</option>
+              <option value="Madrasah">Madrasah</option>
+              <option value="Technical">Technical</option>
+              <option value="Bangladesh Open University">Bangladesh Open University</option>
+            </select>
+          </div>
+
+          <div>
+            <label for="searchGroup" class="block text-sm font-bold text-gray-700 mb-1">বিভাগ (Group)</label>
+            <select id="searchGroup" class="w-full rounded-xl border border-gray-300 bg-white px-3.5 py-2.5 text-sm focus:border-[#0b5d34] focus:ring-2 focus:ring-emerald-200 outline-none">
+              <option value="ALL">সকল বিভাগ</option>
+              <option value="Science">Science</option>
+              <option value="Humanities">Humanities</option>
+              <option value="Business Studies">Business Studies</option>
+              <option value="General">General</option>
+            </select>
+          </div>
+
+          <div>
+            <label for="searchRoll" class="block text-sm font-bold text-gray-700 mb-1">রোল নম্বর (Roll)</label>
+            <input type="text" id="searchRoll" required placeholder="যেমন: 102451" class="w-full rounded-xl border border-gray-300 px-3.5 py-2.5 text-sm font-num focus:border-[#0b5d34] focus:ring-2 focus:ring-emerald-200 outline-none" />
+          </div>
+
+          <div>
+            <label for="searchReg" class="block text-sm font-bold text-gray-700 mb-1">রেজিস্ট্রেশন নম্বর (Reg)</label>
+            <input type="text" id="searchReg" required placeholder="যেমন: 2021098412" class="w-full rounded-xl border border-gray-300 px-3.5 py-2.5 text-sm font-num focus:border-[#0b5d34] focus:ring-2 focus:ring-emerald-200 outline-none" />
+          </div>
+
+          <div>
+            <label class="block text-sm font-bold text-gray-700 mb-1">ক্যাপচা যাচাই (Captcha)</label>
+            <div class="flex items-center gap-2">
+              <div id="captchaQuestion" class="px-4 py-2.5 rounded-xl bg-gray-100 border border-gray-300 font-num font-bold text-gray-800 text-sm whitespace-nowrap select-none">
+                7 + 6 = ?
+              </div>
+              <input type="number" id="captchaInput" required placeholder="উত্তর" class="flex-1 min-w-0 rounded-xl border border-gray-300 px-3.5 py-2.5 text-sm font-num focus:border-[#0b5d34] focus:ring-2 focus:ring-emerald-200 outline-none" />
+              <button type="button" onclick="generateCaptcha()" title="নতুন ক্যাপচা" class="px-3 py-2.5 rounded-xl border border-gray-300 bg-white hover:bg-gray-50 text-gray-700 font-bold transition">
+                ↻
+              </button>
+            </div>
+          </div>
+
+          <div id="searchError" class="hidden rounded-xl bg-red-50 border border-red-200 px-4 py-2.5 text-xs sm:text-sm text-red-700"></div>
+
+          <div class="flex items-center justify-center gap-3 pt-1">
+            <button type="button" onclick="resetSearchForm()" class="px-6 py-2.5 rounded-xl border border-gray-300 bg-white hover:bg-gray-50 text-gray-700 font-bold text-sm transition">
+              রিসেট
+            </button>
+            <button type="submit" class="px-7 py-2.5 rounded-xl bg-[#0b5d34] hover:bg-[#064424] text-white font-bold text-sm shadow transition active:scale-[0.98]">
+              ফলাফল দেখুন
+            </button>
+          </div>
+        </form>
+
+        <div class="bg-gray-50 border-t border-gray-200 px-4 sm:px-6 py-4">
+          <p class="text-xs font-bold text-gray-700 mb-2.5">
+            পরীক্ষার জন্য নমুনা তথ্য (ক্লিক করলে রোল ও রেজিস্ট্রেশন বসবে):
+          </p>
+          <div class="flex flex-wrap gap-2">
+            <button type="button" onclick="fillSample('HSC','2026','Chattogram','113432','2014673676')" class="text-left text-xs font-medium font-num px-3 py-1.5 rounded-lg bg-white border border-gray-300 hover:border-[#0b5d34] hover:bg-emerald-50 text-gray-800 transition">
+              HSC 2026 • Chattogram • Roll 113432
+            </button>
+            <button type="button" onclick="fillSample('HSC','2026','Dhaka','102451','2021098412')" class="text-left text-xs font-medium font-num px-3 py-1.5 rounded-lg bg-white border border-gray-300 hover:border-[#0b5d34] hover:bg-emerald-50 text-gray-800 transition">
+              HSC 2026 • Dhaka • Roll 102451
+            </button>
+            <button type="button" onclick="fillSample('SSC','2025','Rajshahi','304112','2022441109')" class="text-left text-xs font-medium font-num px-3 py-1.5 rounded-lg bg-white border border-gray-300 hover:border-[#0b5d34] hover:bg-emerald-50 text-gray-800 transition">
+              SSC 2025 • Rajshahi • Roll 304112
+            </button>
+            <button type="button" onclick="fillSample('JSC','2020','Sylhet','550120','2019550120')" class="text-left text-xs font-medium font-num px-3 py-1.5 rounded-lg bg-white border border-gray-300 hover:border-[#0b5d34] hover:bg-emerald-50 text-gray-800 transition">
+              JSC 2020 • Sylhet • Roll 550120
+            </button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 2. OFFICIAL ACADEMIC TRANSCRIPT VIEW -->
+    <section id="transcriptView" class="hidden max-w-4xl mx-auto">
+      <div class="bg-white rounded-2xl shadow-md border border-gray-200 p-4 sm:p-8 print-card">
+        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 mb-5 pb-4 border-b border-gray-200">
+          <h2 class="text-lg sm:text-2xl font-bold text-[#0b5d34]">
+            অফিসিয়াল একাডেমিক ট্রান্সক্রিপ্ট / মার্কশিট
+          </h2>
+          <div class="flex flex-wrap gap-2 no-print">
+            <button onclick="showPublicSearch()" class="px-4 py-2 rounded-lg text-sm font-bold bg-white border border-gray-300 text-gray-700 hover:bg-gray-50 transition">
+              আবার খুঁজুন
+            </button>
+            <button onclick="window.print()" class="px-4 py-2 rounded-lg text-sm font-bold bg-[#0b5d34] hover:bg-[#064424] text-white shadow-sm transition">
+              প্রিন্ট / PDF সংরক্ষণ
+            </button>
+          </div>
+        </div>
+
+        <div class="table-scroll overflow-x-auto rounded-xl border border-gray-200 mb-6">
+          <table class="w-full min-w-[580px] border-collapse text-sm">
+            <tbody id="transcriptSummaryBody"></tbody>
+          </table>
+        </div>
+
+        <div class="rounded-xl overflow-hidden border border-gray-200">
+          <div class="print-green-header bg-[#0b5d34] text-white px-4 py-2.5 font-bold text-sm sm:text-base">
+            বিষয়ভিত্তিক নম্বর ও গ্রেড
+          </div>
+          <div class="table-scroll overflow-x-auto">
+            <table class="w-full min-w-[500px] border-collapse text-sm">
+              <thead>
+                <tr class="bg-gray-100 text-gray-800 border-b border-gray-200">
+                  <th class="px-4 py-2.5 text-left font-bold w-24">কোড</th>
+                  <th class="px-4 py-2.5 text-left font-bold">বিষয়</th>
+                  <th class="px-4 py-2.5 text-center font-bold w-24">নম্বর</th>
+                  <th class="px-4 py-2.5 text-center font-bold w-24">গ্রেড</th>
+                  <th class="px-4 py-2.5 text-center font-bold w-24">GP</th>
+                </tr>
+              </thead>
+              <tbody id="transcriptSubjectsBody" class="divide-y divide-gray-200"></tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 3. ADMIN TAB 1: SUBMIT / EDIT RESULT -->
+    <section id="adminSubmitTab" class="hidden">
+      <div class="bg-white rounded-2xl shadow-md border border-gray-200 p-4 sm:p-6">
+        <div class="flex flex-wrap items-center justify-between gap-2 pb-3 mb-4 border-b border-gray-200">
+          <div>
+            <h2 id="submitFormTitle" class="text-lg sm:text-xl font-bold text-[#0b5d34]">নতুন রেজাল্ট সাবমিট করুন</h2>
+            <p class="text-xs text-gray-600">সকল বিষয়, কোড, নম্বর ও ৪র্থ বিষয় এন্ট্রি করে সাবমিট করুন।</p>
+          </div>
+          <button type="button" onclick="resetAdminForm()" class="px-3 py-1.5 rounded-lg border border-gray-300 bg-gray-50 hover:bg-gray-100 text-xs font-bold text-gray-700">
+            + নতুন রেজাল্ট ফর্ম
+          </button>
+        </div>
+
+        <form id="adminResultForm" class="space-y-5">
+          <input type="hidden" id="editingDocId" value="" />
+
+          <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3.5">
+            <div>
+              <label class="block text-xs font-bold text-gray-700 mb-1">পরীক্ষা</label>
+              <select id="inExam" class="w-full rounded-lg border border-gray-300 px-3 py-2 text-sm">
+                <option value="HSC">HSC</option>
+                <option value="SSC">SSC</option>
+                <option value="JSC">JSC</option>
+              </select>
+            </div>
+            <div>
+              <label class="block text-xs font-bold text-gray-700 mb-1">বছর</label>
+              <select id="inYear" class="w-full rounded-lg border border-gray-300 px-3 py-2 text-sm font-num">
+                <option value="2026">2026</option>
+                <option value="2025">2025</option>
+                <option value="2024">2024</option>
+                <option value="2023">2023</option>
+                <option value="2022">2022</option>
+                <option value="2021">2021</option>
+                <option value="2020">2020</option>
+              </select>
+            </div>
+            <div>
+              <label class="block text-xs font-bold text-gray-700 mb-1">বোর্ড</label>
+              <select id="inBoard" class="w-full rounded-lg border border-gray-300 px-3 py-2 text-sm">
+                <option value="Dhaka">Dhaka</option>
+                <option value="Chattogram">Chattogram</option>
+                <option value="Rajshahi">Rajshahi</option>
+                <option value="Cumilla">Cumilla</option>
+                <option value="Sylhet">Sylhet</option>
+                <option value="Barishal">Barishal</option>
+                <option value="Dinajpur">Dinajpur</option>
+                <option value="Jashore">Jashore</option>
+                <option value="Mymensingh">Mymensingh</option>
+                <option value="Madrasah">Madrasah</option>
+                <option value="Technical">Technical</option>
+                <option value="Bangladesh Open University">Bangladesh Open University</option>
+              </select>
+            </div>
+            <div>
+              <label class="block text-xs font-bold text-gray-700 mb-1">বিভাগ (Group)</label>
+              <select id="inGroup" class="w-full rounded-lg border border-gray-300 px-3 py-2 text-sm">
+                <option value="Science">Science</option>
+                <option value="Humanities">Humanities</option>
+                <option value="Business Studies">Business Studies</option>
+                <option value="General">General</option>
+              </select>
+            </div>
+            <div>
+              <label class="block text-xs font-bold text-gray-700 mb-1">রোল নম্বর *</label>
+              <input type="text" id="inRoll" required placeholder="102451" class="w-full rounded-lg border border-gray-300 px-3 py-2 text-sm font-num" />
+            </div>
+            <div>
+              <label class="block text-xs font-bold text-gray-700 mb-1">রেজিস্ট্রেশন নম্বর *</label>
+              <input type="text" id="inReg" required placeholder="2021098412" class="w-full rounded-lg border border-gray-300 px-3 py-2 text-sm font-num" />
+            </div>
+            <div>
+              <label class="block text-xs font-bold text-gray-700 mb-1">শিক্ষার্থীর নাম *</label>
+              <input type="text" id="inName" required placeholder="নাম লিখুন" class="w-full rounded-lg border border-gray-300 px-3 py-2 text-sm" />
+            </div>
+            <div>
+              <label class="block text-xs font-bold text-gray-700 mb-1">স্ট্যাটাস</label>
+              <select id="inStatusOverride" onchange="recalculateSummary()" class="w-full rounded-lg border border-gray-300 px-3 py-2 text-sm">
+                <option value="AUTO">AUTO (নম্বর অনুযায়ী)</option>
+                <option value="PASSED">PASSED</option>
+                <option value="FAILED">FAILED</option>
+                <option value="WITHHELD">WITHHELD</option>
+              </select>
+            </div>
+            <div>
+              <label class="block text-xs font-bold text-gray-700 mb-1">পিতার নাম</label>
+              <input type="text" id="inFather" placeholder="পিতার নাম" class="w-full rounded-lg border border-gray-300 px-3 py-2 text-sm" />
+            </div>
+            <div>
+              <label class="block text-xs font-bold text-gray-700 mb-1">মাতার নাম</label>
+              <input type="text" id="inMother" placeholder="মাতার নাম" class="w-full rounded-lg border border-gray-300 px-3 py-2 text-sm" />
+            </div>
+            <div class="sm:col-span-2">
+              <label class="block text-xs font-bold text-gray-700 mb-1">প্রতিষ্ঠান / কলেজের নাম</label>
+              <input type="text" id="inInstitute" placeholder="প্রতিষ্ঠানের নাম" class="w-full rounded-lg border border-gray-300 px-3 py-2 text-sm" />
+            </div>
+          </div>
+
+          <div class="rounded-xl border border-gray-200 bg-gray-50 p-3.5 space-y-3">
+            <h3 class="text-sm font-bold text-gray-800">বিষয় প্রিসেট ও বোর্ড ক্যাটালগ (টিক দিন)</h3>
+            <div class="flex flex-wrap gap-1.5">
+              <button type="button" onclick="applyPreset('HSC_SCIENCE')" class="px-2.5 py-1.5 rounded-lg bg-[#0b5d34] hover:bg-[#064424] text-white text-xs font-bold">HSC Science</button>
+              <button type="button" onclick="applyPreset('HSC_HUMANITIES')" class="px-2.5 py-1.5 rounded-lg bg-[#0b5d34] hover:bg-[#064424] text-white text-xs font-bold">HSC Humanities</button>
+              <button type="button" onclick="applyPreset('HSC_BUSINESS')" class="px-2.5 py-1.5 rounded-lg bg-[#0b5d34] hover:bg-[#064424] text-white text-xs font-bold">HSC Business</button>
+              <button type="button" onclick="applyPreset('SSC_SCIENCE')" class="px-2.5 py-1.5 rounded-lg bg-[#0b5d34] hover:bg-[#064424] text-white text-xs font-bold">SSC Science</button>
+              <button type="button" onclick="applyPreset('SSC_HUMANITIES')" class="px-2.5 py-1.5 rounded-lg bg-[#0b5d34] hover:bg-[#064424] text-white text-xs font-bold">SSC Humanities</button>
+              <button type="button" onclick="applyPreset('SSC_BUSINESS')" class="px-2.5 py-1.5 rounded-lg bg-[#0b5d34] hover:bg-[#064424] text-white text-xs font-bold">SSC Business</button>
+              <button type="button" onclick="applyPreset('JSC_GENERAL')" class="px-2.5 py-1.5 rounded-lg bg-[#0b5d34] hover:bg-[#064424] text-white text-xs font-bold">JSC General</button>
+            </div>
+
+            <div id="subjectCatalogList" class="table-scroll max-h-44 overflow-y-auto bg-white rounded-lg border border-gray-200 p-2.5 grid grid-cols-1 sm:grid-cols-2 gap-1.5 text-xs"></div>
+
+            <div class="pt-2 border-t border-gray-200 grid grid-cols-1 sm:grid-cols-12 gap-2 items-center">
+              <input type="text" id="customCode" placeholder="কোড (যেমন: 199)" class="sm:col-span-2 rounded-lg border border-gray-300 bg-white px-2.5 py-2 text-xs font-num" />
+              <input type="text" id="customName" placeholder="কাস্টম বিষয়ের নাম" class="sm:col-span-4 rounded-lg border border-gray-300 bg-white px-2.5 py-2 text-xs" />
+              <input type="number" id="customMarks" min="0" max="100" value="80" placeholder="নম্বর" class="sm:col-span-2 rounded-lg border border-gray-300 bg-white px-2.5 py-2 text-xs font-num" />
+              <label class="sm:col-span-2 flex items-center gap-1.5 text-xs font-medium text-gray-700">
+                <input type="checkbox" id="customIsFourth" class="rounded accent-[#0b5d34]" /> ৪র্থ
+              </label>
+              <button type="button" onclick="addCustomSubject()" class="sm:col-span-2 px-3 py-2 rounded-lg bg-[#0b5d34] hover:bg-[#064424] text-white text-xs font-bold">
+                + বিষয় যোগ
+              </button>
+            </div>
+          </div>
+
+          <div class="table-scroll overflow-x-auto rounded-xl border border-gray-200">
+            <table class="w-full min-w-[600px] border-collapse text-xs sm:text-sm">
+              <thead>
+                <tr class="bg-[#0b5d34] text-white">
+                  <th class="px-2 py-2.5 text-left w-20">কোড</th>
+                  <th class="px-2 py-2.5 text-left">বিষয়ের নাম</th>
+                  <th class="px-2 py-2.5 text-center w-24">নম্বর (0-100)</th>
+                  <th class="px-2 py-2.5 text-center w-24">গ্রেড / GP</th>
+                  <th class="px-2 py-2.5 text-center w-16">৪র্থ বিষয়</th>
+                  <th class="px-2 py-2.5 text-center w-24">ক্রম ও মুছুন</th>
+                </tr>
+              </thead>
+              <tbody id="editableSubjectsBody" class="divide-y divide-gray-200"></tbody>
+            </table>
+          </div>
+
+          <div class="rounded-xl bg-emerald-50 border border-emerald-200 p-4 space-y-2.5">
+            <div class="flex flex-wrap items-center gap-x-4 gap-y-1 text-sm font-bold text-[#0b5d34]">
+              <span>GPA: <span id="liveGpa" class="font-num">0.00</span></span>
+              <span>|</span>
+              <span>গ্রেড: <span id="liveGrade" class="font-num">F</span></span>
+              <span>|</span>
+              <span>মোট নম্বর: <span id="liveTotalMarks" class="font-num">0</span></span>
+              <span>|</span>
+              <span>স্ট্যাটাস: <span id="liveStatus" class="font-num">FAILED</span></span>
+            </div>
+            <label class="inline-flex items-center gap-2 text-sm font-medium text-gray-800 cursor-pointer">
+              <input type="checkbox" id="inPublished" checked class="w-4 h-4 accent-[#0b5d34]" />
+              পাবলিকলি প্রকাশিত (Published)
+            </label>
+            <div class="pt-1">
+              <button type="submit" id="submitResultBtn" class="px-6 py-2.5 rounded-xl bg-[#0b5d34] hover:bg-[#064424] text-white font-bold text-sm shadow transition">
+                রেজাল্ট সাবমিট ও প্রকাশ করুন
+              </button>
+            </div>
+          </div>
+        </form>
+      </div>
+    </section>
+
+    <!-- 4. ADMIN TAB 2: ALL RESULTS LIST -->
+    <section id="adminListTab" class="hidden">
+      <div class="bg-white rounded-2xl shadow-md border border-gray-200 p-4 sm:p-6 space-y-4">
+        <div class="flex flex-wrap items-center justify-between gap-2 pb-3 border-b border-gray-200">
+          <h2 class="text-lg sm:text-xl font-bold text-[#0b5d34]">সকল সাবমিটকৃত রেজাল্ট তালিকা</h2>
+          <button onclick="openNewResultForm()" class="px-4 py-2 rounded-lg bg-[#0b5d34] hover:bg-[#064424] text-white text-xs sm:text-sm font-bold">
+            + নতুন রেজাল্ট সাবমিট
+          </button>
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-2.5">
+          <input type="text" id="filterSearch" oninput="renderAdminList()" placeholder="রোল বা নাম খুঁজুন..." class="rounded-lg border border-gray-300 px-3 py-2 text-sm" />
+          <select id="filterExam" onchange="renderAdminList()" class="rounded-lg border border-gray-300 px-3 py-2 text-sm">
+            <option value="ALL">সকল পরীক্ষা</option>
+            <option value="HSC">HSC</option>
+            <option value="SSC">SSC</option>
+            <option value="JSC">JSC</option>
+          </select>
+          <select id="filterYear" onchange="renderAdminList()" class="rounded-lg border border-gray-300 px-3 py-2 text-sm font-num">
+            <option value="ALL">সকল বছর</option>
+            <option value="2026">2026</option>
+            <option value="2025">2025</option>
+            <option value="2024">2024</option>
+            <option value="2023">2023</option>
+            <option value="2022">2022</option>
+            <option value="2021">2021</option>
+            <option value="2020">2020</option>
+          </select>
+          <select id="filterBoard" onchange="renderAdminList()" class="rounded-lg border border-gray-300 px-3 py-2 text-sm">
+            <option value="ALL">সকল বোর্ড</option>
+            <option value="Dhaka">Dhaka</option>
+            <option value="Chattogram">Chattogram</option>
+            <option value="Rajshahi">Rajshahi</option>
+            <option value="Cumilla">Cumilla</option>
+            <option value="Sylhet">Sylhet</option>
+            <option value="Barishal">Barishal</option>
+            <option value="Dinajpur">Dinajpur</option>
+            <option value="Jashore">Jashore</option>
+            <option value="Mymensingh">Mymensingh</option>
+            <option value="Madrasah">Madrasah</option>
+            <option value="Technical">Technical</option>
+            <option value="Bangladesh Open University">Bangladesh Open University</option>
+          </select>
+        </div>
+
+        <div class="table-scroll overflow-x-auto rounded-xl border border-gray-200">
+          <table class="w-full min-w-[780px] border-collapse text-xs sm:text-sm">
+            <thead>
+              <tr class="bg-[#0b5d34] text-white text-left">
+                <th class="px-3 py-2.5">পরীক্ষা / বছর</th>
+                <th class="px-3 py-2.5">রোল / রেজিস্ট্রেশন</th>
+                <th class="px-3 py-2.5">নাম ও বোর্ড</th>
+                <th class="px-3 py-2.5">GPA</th>
+                <th class="px-3 py-2.5">প্রকাশ</th>
+                <th class="px-3 py-2.5 text-right">অ্যাকশন</th>
+              </tr>
+            </thead>
+            <tbody id="adminResultsListBody" class="divide-y divide-gray-200"></tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- 5. ADMIN TAB 3: JSON / CSV BACKUP -->
+    <section id="adminBackupTab" class="hidden max-w-2xl mx-auto">
+      <div class="bg-white rounded-2xl shadow-md border border-gray-200 p-5 sm:p-6 space-y-5">
+        <h2 class="text-lg sm:text-xl font-bold text-[#0b5d34] border-b border-gray-200 pb-3">JSON / CSV ব্যাকআপ ও রিস্টোর</h2>
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+          <button onclick="exportJSON()" class="px-4 py-3 rounded-xl bg-[#0b5d34] hover:bg-[#064424] text-white font-bold text-sm shadow transition">
+            JSON ডাউনলোড করুন
+          </button>
+          <button onclick="exportCSV()" class="px-4 py-3 rounded-xl bg-emerald-700 hover:bg-emerald-800 text-white font-bold text-sm shadow transition">
+            CSV ডাউনলোড করুন
+          </button>
+        </div>
+        <div class="border-t border-gray-200 pt-4 space-y-2.5">
+          <label class="block text-sm font-bold text-gray-800">JSON ব্যাকআপ ইম্পোর্ট (Bulk Upload / Restore)</label>
+          <input type="file" id="importJsonFile" accept=".json,application/json" onchange="importJSON(event)" class="block w-full text-sm text-gray-700 file:mr-3 file:py-2 file:px-4 file:rounded-lg file:border-0 file:bg-emerald-50 file:text-[#0b5d34] file:font-bold hover:file:bg-emerald-100" />
+          <p class="text-xs text-gray-500">পূর্বে ডাউনলোড করা JSON ফাইল আপলোড করলে সব ফলাফল একসাথে যোগ/আপডেট হবে।</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- 6. ADMIN TAB 4: CHANGE PIN -->
+    <section id="adminPinTab" class="hidden max-w-md mx-auto">
+      <div class="bg-white rounded-2xl shadow-md border border-gray-200 p-5 sm:p-6">
+        <h2 class="text-lg font-bold text-[#0b5d34] border-b border-gray-200 pb-3 mb-4">অ্যাডমিন PIN পরিবর্তন</h2>
+        <form id="changePinForm" class="space-y-4">
+          <div>
+            <label class="block text-sm font-bold text-gray-700 mb-1">বর্তমান PIN</label>
+            <input type="password" id="oldPinInput" required maxlength="8" class="w-full rounded-xl border border-gray-300 px-3.5 py-2.5 text-sm font-num" />
+          </div>
+          <div>
+            <label class="block text-sm font-bold text-gray-700 mb-1">নতুন PIN</label>
+            <input type="password" id="newPinInput" required minlength="4" maxlength="8" class="w-full rounded-xl border border-gray-300 px-3.5 py-2.5 text-sm font-num" />
+          </div>
+          <div>
+            <label class="block text-sm font-bold text-gray-700 mb-1">নতুন PIN নিশ্চিত করুন</label>
+            <input type="password" id="confirmPinInput" required minlength="4" maxlength="8" class="w-full rounded-xl border border-gray-300 px-3.5 py-2.5 text-sm font-num" />
+          </div>
+          <div id="pinChangeError" class="hidden text-xs text-red-600 bg-red-50 border border-red-200 rounded-lg px-3 py-2"></div>
+          <button type="submit" class="w-full py-2.5 rounded-xl bg-[#0b5d34] hover:bg-[#064424] text-white font-bold text-sm transition">
+            PIN আপডেট করুন
+          </button>
+        </form>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- FOOTER -->
+  <footer class="py-5 text-center text-xs text-gray-500 border-t border-gray-200 bg-white mt-8 no-print">
+    <p>© ২০২০-২০২৬ শিক্ষা বোর্ড বাংলাদেশ • শুধুমাত্র প্রকাশিত ফলাফল প্রদর্শনের জন্য</p>
+    <button onclick="openPinModal()" class="mt-1.5 text-gray-600 hover:text-[#0b5d34] underline font-medium">
+      Admin Login
+    </button>
+  </footer>
+
+  <!-- ADMIN PIN LOGIN MODAL -->
+  <div id="pinModal" class="hidden fixed inset-0 z-50 bg-black/50 backdrop-blur-xs flex items-center justify-center p-4 no-print">
+    <div class="bg-white rounded-2xl max-w-sm w-full overflow-hidden shadow-2xl border border-gray-200">
+      <div class="bg-[#0b5d34] text-white px-5 py-3.5 flex items-center justify-between">
+        <h3 class="font-bold text-sm sm:text-base">অ্যাডমিন প্যানেল লগইন (PIN আবশ্যক)</h3>
+        <button onclick="closePinModal()" class="text-white/80 hover:text-white text-xl leading-none font-bold">×</button>
+      </div>
+      <form id="pinLoginForm" class="p-5 space-y-4">
+        <p class="text-xs text-gray-600">
+          রেজাল্ট সাবমিট ও এডিট করতে আপনার অ্যাডমিন PIN দিন। ডিফল্ট PIN: <strong class="font-num">1234</strong>।
+        </p>
+        <div>
+          <label for="modalPinInput" class="block text-sm font-bold text-gray-700 mb-1">অ্যাডমিন PIN</label>
+          <input type="password" id="modalPinInput" required placeholder="••••" class="w-full rounded-xl border-2 border-[#0b5d34] px-3.5 py-2.5 text-center text-lg tracking-widest font-num focus:outline-none focus:ring-2 focus:ring-emerald-200" />
+        </div>
+        <div id="pinModalError" class="hidden text-xs text-red-600 bg-red-50 border border-red-200 rounded-lg px-3 py-2"></div>
+        <div class="flex justify-end gap-2">
+          <button type="button" onclick="closePinModal()" class="px-4 py-2 rounded-lg border border-gray-300 text-sm font-bold text-gray-700 hover:bg-gray-50">
+            বাতিল
+          </button>
+          <button type="submit" class="px-5 py-2 rounded-lg bg-[#0b5d34] hover:bg-[#064424] text-sm font-bold text-white">
+            আনলক করুন
+          </button>
+        </div>
+      </form>
+
+      <div class="border-t border-gray-200 bg-gray-50 px-5 py-4 space-y-2.5">
+        <p class="text-xs font-bold text-gray-700">Firebase Email/Password অ্যাডমিন সাইন-ইন</p>
+        <p class="text-[11px] text-gray-500">
+          Firestore Rules-এ শুধুমাত্র আপনার ইমেইলকে write অনুমতি দিলে এখান থেকে সাইন-ইন করে রেজাল্ট সেভ করুন।
+        </p>
+        <form id="cloudEmailLoginForm" class="space-y-2">
+          <input type="email" id="cloudAdminEmail" placeholder="mdimran348156@gmail.com" class="w-full rounded-lg border border-gray-300 bg-white px-3 py-1.5 text-xs" />
+          <input type="password" id="cloudAdminPass" placeholder="Firebase Password" class="w-full rounded-lg border border-gray-300 bg-white px-3 py-1.5 text-xs" />
+          <button type="submit" class="w-full py-1.5 rounded-lg bg-emerald-700 hover:bg-emerald-800 text-white text-xs font-bold">
+            Cloud Email Sign-In
+          </button>
+        </form>
+        <div id="cloudEmailStatus" class="text-[11px] text-emerald-800 font-medium"></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- SCRIPT -->
+  <script type="module">
+    import { initializeApp } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-app.js";
+    import { getAuth, signInAnonymously, signInWithCustomToken, signInWithEmailAndPassword } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-auth.js";
+    import { getFirestore, collection, doc, setDoc, getDoc, getDocs, deleteDoc, onSnapshot } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-firestore.js";
+
+    const PROJECT_FIREBASE_CONFIG = {
+      apiKey: "AIzaSyC6YcfPTZyhyjUNGnHCpMFKr8vzKZpj-VY",
+      authDomain: "bd-result-portal.firebaseapp.com",
+      projectId: "bd-result-portal",
+      storageBucket: "bd-result-portal.firebasestorage.app",
+      messagingSenderId: "933203490843",
+      appId: "1:933203490843:web:93230cc7c497044007e0be",
+      measurementId: "G-66376CQTMN"
+    };
+
+    const SUBJECT_CATALOG = [
+      { code: "101", name: "বাংলা ১ম পত্র" },
+      { code: "102", name: "বাংলা ২য় পত্র" },
+      { code: "107", name: "ইংরেজি ১ম পত্র" },
+      { code: "108", name: "ইংরেজি ২য় পত্র" },
+      { code: "275", name: "তথ্য ও যোগাযোগ প্রযুক্তি (ICT)" },
+      { code: "174", name: "পদার্থবিজ্ঞান ১ম পত্র" },
+      { code: "175", name: "পদার্থবিজ্ঞান ২য় পত্র" },
+      { code: "176", name: "রসায়ন ১ম পত্র" },
+      { code: "177", name: "রসায়ন ২য় পত্র" },
+      { code: "178", name: "জীববিজ্ঞান ১ম পত্র" },
+      { code: "179", name: "জীববিজ্ঞান ২য় পত্র" },
+      { code: "265", name: "উচ্চতর গণিত ১ম পত্র" },
+      { code: "266", name: "উচ্চতর গণিত ২য় পত্র" },
+      { code: "121", name: "যুক্তিবিদ্যা" },
+      { code: "269", name: "পৌরনীতি ও সুশাসন" },
+      { code: "117", name: "সমাজবিজ্ঞান" },
+      { code: "267", name: "ইসলামের ইতিহাস ও সংস্কৃতি" },
+      { code: "239", name: "কৃষিশিক্ষা" },
+      { code: "109", name: "গণিত" },
+      { code: "136", name: "পদার্থবিজ্ঞান" },
+      { code: "137", name: "রসায়ন" },
+      { code: "138", name: "জীববিজ্ঞান" },
+      { code: "126", name: "উচ্চতর গণিত" },
+      { code: "146", name: "হিসাববিজ্ঞান" },
+      { code: "152", name: "ব্যবসায় উদ্যোগ" },
+      { code: "153", name: "ফিন্যান্স ও ব্যাংকিং" },
+      { code: "150", name: "বাংলাদেশ ও বিশ্বপরিচয়" },
+      { code: "127", name: "সাধারণ বিজ্ঞান" }
+    ];
+
+    const PRESETS = {
+      HSC_SCIENCE: ["101","102","107","108","275","174","175","176","177","178","179","265"],
+      HSC_HUMANITIES: ["101","102","107","108","275","121","269","117","267"],
+      HSC_BUSINESS: ["101","102","107","108","275","146","152","153"],
+      SSC_SCIENCE: ["101","102","107","108","109","136","137","138","126"],
+      SSC_HUMANITIES: ["101","102","107","108","109","127","117","269","239"],
+      SSC_BUSINESS: ["101","102","107","108","109","146","152","153","127"],
+      JSC_GENERAL: ["101","107","109","127","150","275"]
+    };
+
+    const SAMPLE_RESULTS = [
+      {
+        id: "HSC_2026_Chattogram_113432_2014673676",
+        exam: "HSC", year: "2026", board: "Chattogram", group: "Science",
+        roll: "113432", reg: "2014673676",
+        name: "TASPIA BEGUM", fatherName: "ABDUL HAKIM", motherName: "ZANNAT BEGUM",
+        institute: "WEST BANSHKHALI COASTAL COLLEGE",
+        status: "PASSED", statusOverride: "AUTO", gpa: "4.27", grade: "A", totalMarks: 1106, published: true,
+        subjects: [
+          { code: "101", name: "বাংলা ১ম পত্র", marks: 80, isFourth: false },
+          { code: "102", name: "বাংলা ২য় পত্র", marks: 78, isFourth: false },
+          { code: "107", name: "ইংরেজি ১ম পত্র", marks: 78, isFourth: false },
+          { code: "108", name: "ইংরেজি ২য় পত্র", marks: 78, isFourth: false },
+          { code: "275", name: "তথ্য ও যোগাযোগ প্রযুক্তি (ICT)", marks: 78, isFourth: false },
+          { code: "174", name: "পদার্থবিজ্ঞান ১ম পত্র", marks: 78, isFourth: false },
+          { code: "175", name: "পদার্থবিজ্ঞান ২য় পত্র", marks: 78, isFourth: false },
+          { code: "176", name: "রসায়ন ১ম পত্র", marks: 78, isFourth: false },
+          { code: "177", name: "রসায়ন ২য় পত্র", marks: 78, isFourth: false },
+          { code: "178", name: "জীববিজ্ঞান ১ম পত্র", marks: 78, isFourth: false },
+          { code: "179", name: "জীববিজ্ঞান ২য় পত্র", marks: 78, isFourth: true },
+          { code: "265", name: "উচ্চতর গণিত ১ম পত্র", marks: 78, isFourth: false },
+          { code: "266", name: "উচ্চতর গণিত ২য় পত্র", marks: 90, isFourth: false },
+          { code: "239", name: "কৃষিশিক্ষা", marks: 78, isFourth: true }
+        ]
+      }
+    ];
+
+    let allResults = [...SAMPLE_RESULTS];
+    let formSubjects = [];
+    let adminPin = "1234";
+    let isAdminUnlocked = false;
+    let captchaAnswer = 13;
+    let db = null;
+    let auth = null;
+    let currentUser = null;
+    let useCloud = false;
+    const appId = typeof __app_id !== "undefined" ? __app_id : "bd-result-portal";
+
+    function updateCloudStatusPill(connected, label) {
+      const pill = document.getElementById("cloudStatusPill");
+      if (!pill) return;
+      if (connected) {
+        pill.className = "px-3 py-1.5 rounded-lg text-xs font-bold bg-emerald-400/20 text-emerald-100 border border-emerald-300/40";
+        pill.textContent = label || "Firestore Live Sync";
+      } else {
+        pill.className = "px-3 py-1.5 rounded-lg text-xs font-bold bg-amber-400/20 text-amber-100 border border-amber-300/40";
+        pill.textContent = label || "Local Preview Mode";
+      }
+    }
+
+    function buildResultDocId(exam, year, board, roll, reg) {
+      return `${exam}_${year}_${board}_${String(roll).trim()}_${String(reg).trim()}`
+        .replace(/\s+/g, "_")
+        .replace(/[^A-Za-z0-9_-]/g, "_");
+    }
+
+    async function initFirebase() {
+      try {
+        const config = typeof __firebase_config !== "undefined"
+          ? JSON.parse(__firebase_config)
+          : PROJECT_FIREBASE_CONFIG;
+
+        const app = initializeApp(config);
+        auth = getAuth(app);
+        db = getFirestore(app);
+
+        if (typeof __initial_auth_token !== "undefined" && __initial_auth_token) {
+          const cred = await signInWithCustomToken(auth, __initial_auth_token);
+          currentUser = cred.user;
+        } else {
+          try {
+            const cred = await signInAnonymously(auth);
+            currentUser = cred.user;
+          } catch (_) {
+            currentUser = null;
+          }
+        }
+
+        useCloud = true;
+        updateCloudStatusPill(true, "Firestore Live Sync");
+
+        const configRef = doc(db, "artifacts", appId, "public", "data", "settings", "config");
+        try {
+          const configSnap = await getDoc(configRef);
+          if (configSnap.exists() && configSnap.data().adminPin) {
+            adminPin = String(configSnap.data().adminPin);
+          }
+        } catch (_) {}
+
+        const colRef = collection(db, "artifacts", appId, "public", "data", "results");
+        onSnapshot(
+          colRef,
+          (snapshot) => {
+            const list = [];
+            snapshot.forEach((d) => list.push({ ...d.data(), id: d.id }));
+            if (list.length > 0) {
+              allResults = list;
+            }
+            if (isAdminUnlocked) renderAdminList();
+          },
+          (error) => {
+            console.warn("Firestore listener fallback:", error);
+            loadLocalFallback();
+          }
+        );
+      } catch (err) {
+        console.error("Firebase init failed:", err);
+        loadLocalFallback();
+      }
+    }
+
+    function loadLocalFallback() {
+      useCloud = false;
+      updateCloudStatusPill(false, "Local Preview Mode");
+      try {
+        const saved = localStorage.getItem("bd_portal_results_v2");
+        if (saved) allResults = JSON.parse(saved);
+        const savedPin = localStorage.getItem("bd_portal_pin_v2");
+        if (savedPin) adminPin = savedPin;
+      } catch (_) {}
+    }
+
+    function saveLocalFallback() {
+      try {
+        localStorage.setItem("bd_portal_results_v2", JSON.stringify(allResults));
+        localStorage.setItem("bd_portal_pin_v2", String(adminPin));
+      } catch (_) {}
+    }
+
+    function getGradeGP(marks) {
+      const m = Number(marks) || 0;
+      if (m >= 80) return { grade: "A+", gp: 5.0 };
+      if (m >= 70) return { grade: "A", gp: 4.0 };
+      if (m >= 60) return { grade: "A-", gp: 3.5 };
+      if (m >= 50) return { grade: "B", gp: 3.0 };
+      if (m >= 40) return { grade: "C", gp: 2.0 };
+      if (m >= 33) return { grade: "D", gp: 1.0 };
+      return { grade: "F", gp: 0.0 };
+    }
+
+    function gpaToLetter(gpa) {
+      const g = Number(gpa) || 0;
+      if (g >= 5.0) return "A+";
+      if (g >= 4.0) return "A";
+      if (g >= 3.5) return "A-";
+      if (g >= 3.0) return "B";
+      if (g >= 2.0) return "C";
+      if (g >= 1.0) return "D";
+      return "F";
+    }
+
+    function computeSummary(subjects, override = "AUTO") {
+      const list = Array.isArray(subjects) ? subjects : [];
+      let totalMarks = 0;
+      let mandatoryGP = 0;
+      let mandatoryCount = 0;
+      let hasMandatoryFail = false;
+      let fourthBonus = 0;
+
+      for (const s of list) {
+        const marks = Math.min(100, Math.max(0, Number(s.marks) || 0));
+        totalMarks += marks;
+        const { gp } = getGradeGP(marks);
+        if (s.isFourth) {
+          if (gp > 2.0) fourthBonus += gp - 2.0;
+        } else {
+          mandatoryGP += gp;
+          mandatoryCount += 1;
+          if (gp === 0) hasMandatoryFail = true;
+        }
+      }
+
+      let status = "PASSED";
+      let gpaNum = 0;
+
+      if (override === "WITHHELD") {
+        status = "WITHHELD";
+        gpaNum = 0;
+      } else if (override === "FAILED" || hasMandatoryFail || mandatoryCount === 0) {
+        status = "FAILED";
+        gpaNum = 0;
+      } else {
+        gpaNum = Math.min(5.0, (mandatoryGP + fourthBonus) / mandatoryCount);
+        status = "PASSED";
+      }
+
+      return {
+        gpa: gpaNum.toFixed(2),
+        grade: status === "PASSED" ? gpaToLetter(gpaNum) : "F",
+        totalMarks,
+        status
+      };
+    }
+
+    window.showStatusBanner = function (msg) {
+      const banner = document.getElementById("statusBanner");
+      const text = document.getElementById("statusBannerText");
+      if (!banner || !text) return;
+      text.textContent = msg;
+      banner.classList.remove("hidden");
+    };
+
+    window.hideStatusBanner = function () {
+      const banner = document.getElementById("statusBanner");
+      if (banner) banner.classList.add("hidden");
+    };
+
+    function hideAllMainSections() {
+      ["searchView", "transcriptView", "adminSubmitTab", "adminListTab", "adminBackupTab", "adminPinTab"].forEach((id) => {
+        const el = document.getElementById(id);
+        if (el) el.classList.add("hidden");
+      });
+    }
+
+    window.showPublicSearch = function () {
+      hideAllMainSections();
+      document.getElementById("searchView").classList.remove("hidden");
+      generateCaptcha();
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    };
+
+    window.switchAdminTab = function (tab) {
+      if (!isAdminUnlocked) {
+        openPinModal();
+        return;
+      }
+      hideAllMainSections();
+      const map = { submit: "adminSubmitTab", list: "adminListTab", backup: "adminBackupTab", pin: "adminPinTab" };
+      document.getElementById(map[tab] || "adminSubmitTab").classList.remove("hidden");
+
+      document.querySelectorAll(".admin-tab-btn").forEach((btn) => {
+        const active = btn.dataset.tab === tab;
+        btn.className = active
+          ? "admin-tab-btn px-3.5 py-2 rounded-lg text-xs sm:text-sm font-bold transition bg-[#0b5d34] text-white shadow-sm"
+          : "admin-tab-btn px-3.5 py-2 rounded-lg text-xs sm:text-sm font-bold transition bg-gray-100 text-gray-800 hover:bg-gray-200 border border-gray-300";
+      });
+
+      if (tab === "list") renderAdminList();
+    };
+
+    window.generateCaptcha = function () {
+      const a = Math.floor(Math.random() * 8) + 2;
+      const b = Math.floor(Math.random() * 8) + 1;
+      captchaAnswer = a + b;
+      const q = document.getElementById("captchaQuestion");
+      const inp = document.getElementById("captchaInput");
+      if (q) q.textContent = `${a} + ${b} = ?`;
+      if (inp) inp.value = "";
+    };
+
+    window.resetSearchForm = function () {
+      document.getElementById("resultSearchForm").reset();
+      document.getElementById("searchError").classList.add("hidden");
+      generateCaptcha();
+    };
+
+    window.fillSample = function (exam, year, board, roll, reg) {
+      document.getElementById("searchExam").value = exam;
+      document.getElementById("searchYear").value = year;
+      document.getElementById("searchBoard").value = board;
+      document.getElementById("searchRoll").value = roll;
+      document.getElementById("searchReg").value = reg;
+      document.getElementById("searchError").classList.add("hidden");
+    };
+
+    window.openPinModal = function () {
+      document.getElementById("pinModalError").classList.add("hidden");
+      document.getElementById("modalPinInput").value = "";
+      document.getElementById("pinModal").classList.remove("hidden");
+      setTimeout(() => document.getElementById("modalPinInput").focus(), 50);
+    };
+
+    window.closePinModal = function () {
+      document.getElementById("pinModal").classList.add("hidden");
+    };
+
+    function syncAdminUI() {
+      const show = isAdminUnlocked;
+      document.getElementById("headerAdminLoginBtn").classList.toggle("hidden", show);
+      document.getElementById("adminActiveBadge").classList.toggle("hidden", !show);
+      document.getElementById("headerLockBtn").classList.toggle("hidden", !show);
+      document.getElementById("adminNavBar").classList.toggle("hidden", !show);
+    }
+
+    window.lockAdminPanel = function () {
+      isAdminUnlocked = false;
+      syncAdminUI();
+      showPublicSearch();
+      showStatusBanner("অ্যাডমিন প্যানেল লক করা হয়েছে।");
+    };
+
+    document.getElementById("pinLoginForm").addEventListener("submit", (e) => {
+      e.preventDefault();
+      const pin = document.getElementById("modalPinInput").value.trim();
+      const err = document.getElementById("pinModalError");
+      if (pin !== String(adminPin)) {
+        err.textContent = "ভুল PIN! অনুগ্রহ করে সঠিক অ্যাডমিন PIN দিন।";
+        err.classList.remove("hidden");
+        return;
+      }
+      isAdminUnlocked = true;
+      closePinModal();
+      syncAdminUI();
+      switchAdminTab("submit");
+      showStatusBanner("অ্যাডমিন প্যানেল আনলক হয়েছে।");
+    });
+
+    document.getElementById("cloudEmailLoginForm").addEventListener("submit", async (e) => {
+      e.preventDefault();
+      const statusEl = document.getElementById("cloudEmailStatus");
+      if (!auth) {
+        statusEl.textContent = "Firebase Auth প্রস্তুত নয়।";
+        return;
+      }
+      const email = document.getElementById("cloudAdminEmail").value.trim();
+      const pass = document.getElementById("cloudAdminPass").value;
+      try {
+        const cred = await signInWithEmailAndPassword(auth, email, pass);
+        currentUser = cred.user;
+        useCloud = true;
+        updateCloudStatusPill(true, `Admin: ${cred.user.email}`);
+        statusEl.textContent = "Cloud Email Sign-In সফল হয়েছে। এখন রেজাল্ট সেভ করতে পারবেন।";
+      } catch (err) {
+        console.error("Email sign-in failed:", err);
+        statusEl.textContent = "সাইন-ইন ব্যর্থ হয়েছে। ইমেইল ও পাসওয়ার্ড যাচাই করুন।";
+      }
+    });
+
+    document.getElementById("resultSearchForm").addEventListener("submit", async (e) => {
+      e.preventDefault();
+      const errBox = document.getElementById("searchError");
+      if (Number(document.getElementById("captchaInput").value) !== captchaAnswer) {
+        errBox.textContent = "ক্যাপচা উত্তর সঠিক নয়! অনুগ্রহ করে আবার চেষ্টা করুন।";
+        errBox.classList.remove("hidden");
+        generateCaptcha();
+        return;
+      }
+
+      const exam = document.getElementById("searchExam").value;
+      const year = document.getElementById("searchYear").value;
+      const board = document.getElementById("searchBoard").value;
+      const group = document.getElementById("searchGroup").value;
+      const roll = document.getElementById("searchRoll").value.trim();
+      const reg = document.getElementById("searchReg").value.trim();
+
+      let pool = allResults;
+      if (useCloud && db) {
+        try {
+          const snap = await getDocs(collection(db, "artifacts", appId, "public", "data", "results"));
+          const fresh = [];
+          snap.forEach((d) => fresh.push({ ...d.data(), id: d.id }));
+          if (fresh.length > 0) {
+            pool = fresh;
+            allResults = fresh;
+          }
+        } catch (err) {
+          console.warn("On-demand fetch fallback:", err);
+        }
+      }
+
+      const found = pool.find(
+        (r) =>
+          r.published !== false &&
+          r.status !== "draft" &&
+          (!exam || r.exam === exam) &&
+          (!year || String(r.year) === String(year)) &&
+          (!board || r.board === board) &&
+          (group === "ALL" || r.group === group) &&
+          String(r.roll).trim() === roll &&
+          String(r.reg).trim() === reg
+      );
+
+      if (found) {
+        errBox.classList.add("hidden");
+        renderTranscript(found);
+      } else {
+        errBox.textContent = "দুঃখিত! প্রদত্ত রোল, রেজিস্ট্রেশন বা তথ্য অনুযায়ী কোনো প্রকাশিত ফলাফল পাওয়া যায়নি।";
+        errBox.classList.remove("hidden");
+        generateCaptcha();
+      }
+    });
+
+    window.renderTranscript = function (res) {
+      const badgeCls =
+        res.status === "PASSED"
+          ? "bg-emerald-100 text-emerald-800 border-emerald-200"
+          : res.status === "WITHHELD"
+          ? "bg-amber-100 text-amber-800 border-amber-200"
+          : "bg-red-100 text-red-800 border-red-200";
+
+      document.getElementById("transcriptSummaryBody").innerHTML = `
+        <tr class="border-b border-gray-200">
+          <td class="bg-gray-50 font-bold text-gray-700 px-3.5 py-2.5 w-[18%]">রোল নম্বর</td>
+          <td class="px-3.5 py-2.5 font-num font-bold text-gray-900 w-[32%]">${esc(res.roll)}</td>
+          <td class="bg-gray-50 font-bold text-gray-700 px-3.5 py-2.5 w-[20%]">রেজিস্ট্রেশন নম্বর</td>
+          <td class="px-3.5 py-2.5 font-num text-gray-900 w-[30%]">${esc(res.reg)}</td>
+        </tr>
+        <tr class="border-b border-gray-200">
+          <td class="bg-gray-50 font-bold text-gray-700 px-3.5 py-2.5">শিক্ষার্থীর নাম</td>
+          <td class="px-3.5 py-2.5 font-bold text-gray-900">${esc(res.name)}</td>
+          <td class="bg-gray-50 font-bold text-gray-700 px-3.5 py-2.5">বোর্ড</td>
+          <td class="px-3.5 py-2.5 text-gray-900">${esc(res.board)}</td>
+        </tr>
+        <tr class="border-b border-gray-200">
+          <td class="bg-gray-50 font-bold text-gray-700 px-3.5 py-2.5">পিতার নাম</td>
+          <td class="px-3.5 py-2.5 text-gray-900">${esc(res.fatherName || "-")}</td>
+          <td class="bg-gray-50 font-bold text-gray-700 px-3.5 py-2.5">মাতার নাম</td>
+          <td class="px-3.5 py-2.5 text-gray-900">${esc(res.motherName || "-")}</td>
+        </tr>
+        <tr class="border-b border-gray-200">
+          <td class="bg-gray-50 font-bold text-gray-700 px-3.5 py-2.5">পরীক্ষা / বছর</td>
+          <td class="px-3.5 py-2.5 font-num font-bold text-gray-900">${esc(res.exam)} (${esc(res.year)})</td>
+          <td class="bg-gray-50 font-bold text-gray-700 px-3.5 py-2.5">বিভাগ</td>
+          <td class="px-3.5 py-2.5 text-gray-900">${esc(res.group)}</td>
+        </tr>
+        <tr class="border-b border-gray-200">
+          <td class="bg-gray-50 font-bold text-gray-700 px-3.5 py-2.5">ফলাফল (Status)</td>
+          <td class="px-3.5 py-2.5"><span class="inline-block px-3 py-0.5 rounded-md text-xs font-bold border ${badgeCls}">${esc(res.status)}</span></td>
+          <td class="bg-gray-50 font-bold text-gray-700 px-3.5 py-2.5">GPA / গ্রেড / মোট নম্বর</td>
+          <td class="px-3.5 py-2.5 font-num font-bold text-[#0b5d34]">${esc(res.gpa)} (${esc(res.grade || gpaToLetter(res.gpa))}) / ${esc(res.totalMarks)}</td>
+        </tr>
+        <tr>
+          <td class="bg-gray-50 font-bold text-gray-700 px-3.5 py-2.5">প্রতিষ্ঠান</td>
+          <td colspan="3" class="px-3.5 py-2.5 font-bold text-gray-900">${esc(res.institute || "-")}</td>
+        </tr>
+      `;
+
+      const subs = Array.isArray(res.subjects) ? res.subjects : [];
+      document.getElementById("transcriptSubjectsBody").innerHTML = subs.length === 0
+        ? `<tr><td colspan="5" class="text-center py-6 text-gray-500">কোনো বিষয়ের নম্বর সংযুক্ত নেই।</td></tr>`
+        : subs.map((s) => {
+            const { grade, gp } = getGradeGP(s.marks);
+            return `
+              <tr class="hover:bg-emerald-50/40">
+                <td class="px-4 py-2.5 font-num text-gray-700">${esc(s.code)}</td>
+                <td class="px-4 py-2.5 text-gray-900 font-medium">${esc(s.name)} ${s.isFourth ? '<span class="text-xs text-gray-500">(ঐচ্ছিক/৪র্থ)</span>' : ''}</td>
+                <td class="px-4 py-2.5 font-num text-center text-gray-800">${esc(s.marks)}</td>
+                <td class="px-4 py-2.5 font-num text-center font-bold ${grade === 'F' ? 'text-red-600' : 'text-gray-900'}">${grade}</td>
+                <td class="px-4 py-2.5 font-num text-center text-gray-800">${gp.toFixed(2)}</td>
+              </tr>`;
+          }).join("");
+
+      hideAllMainSections();
+      document.getElementById("transcriptView").classList.remove("hidden");
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    };
+
+    function renderCatalogCheckboxes() {
+      const container = document.getElementById("subjectCatalogList");
+      const activeCodes = new Set(formSubjects.map((s) => String(s.code)));
+      container.innerHTML = SUBJECT_CATALOG.map((sub) => `
+        <label class="flex items-center gap-2 px-2 py-1 rounded hover:bg-emerald-50 cursor-pointer">
+          <input type="checkbox" ${activeCodes.has(sub.code) ? "checked" : ""} onchange="toggleCatalogSubject('${sub.code}')" class="accent-[#0b5d34]" />
+          <span class="font-num font-bold text-[#0b5d34]">${sub.code}</span>
+          <span class="text-gray-800">${sub.name}</span>
+        </label>`).join("");
+    }
+
+    window.toggleCatalogSubject = function (code) {
+      const idx = formSubjects.findIndex((s) => String(s.code) === String(code));
+      if (idx >= 0) formSubjects.splice(idx, 1);
+      else {
+        const found = SUBJECT_CATALOG.find((c) => c.code === code);
+        if (found) formSubjects.push({ code: found.code, name: found.name, marks: 78, isFourth: false });
+      }
+      renderEditableSubjects();
+    };
+
+    window.applyPreset = function (presetKey) {
+      formSubjects = (PRESETS[presetKey] || []).map((code) => {
+        const found = SUBJECT_CATALOG.find((c) => c.code === code);
+        return { code, name: found ? found.name : `Subject ${code}`, marks: 80, isFourth: false };
+      });
+      renderCatalogCheckboxes();
+      renderEditableSubjects();
+    };
+
+    window.addCustomSubject = function () {
+      const code = document.getElementById("customCode").value.trim();
+      const name = document.getElementById("customName").value.trim();
+      const marks = Number(document.getElementById("customMarks").value) || 0;
+      const isFourth = document.getElementById("customIsFourth").checked;
+      if (!code || !name) { showStatusBanner("কোড এবং বিষয়ের নাম লিখুন।"); return; }
+      formSubjects.push({ code, name, marks: Math.min(100, Math.max(0, marks)), isFourth });
+      document.getElementById("customCode").value = "";
+      document.getElementById("customName").value = "";
+      document.getElementById("customMarks").value = "80";
+      document.getElementById("customIsFourth").checked = false;
+      renderCatalogCheckboxes();
+      renderEditableSubjects();
+    };
+
+    window.renderEditableSubjects = function () {
+      const tbody = document.getElementById("editableSubjectsBody");
+      tbody.innerHTML = formSubjects.length === 0
+        ? `<tr><td colspan="6" class="text-center py-5 text-gray-500">উপরের প্রিসেট বা ক্যাটালগ থেকে বিষয় নির্বাচন করুন।</td></tr>`
+        : formSubjects.map((s, idx) => {
+            const { grade, gp } = getGradeGP(s.marks);
+            return `
+              <tr>
+                <td class="px-2 py-2"><input type="text" value="${esc(s.code)}" onchange="updateSubField(${idx},'code',this.value)" class="w-full border border-gray-300 rounded px-1.5 py-1 font-num text-xs" /></td>
+                <td class="px-2 py-2"><input type="text" value="${esc(s.name)}" onchange="updateSubField(${idx},'name',this.value)" class="w-full border border-gray-300 rounded px-1.5 py-1 text-xs" /></td>
+                <td class="px-2 py-2 text-center"><input type="number" min="0" max="100" value="${esc(s.marks)}" oninput="updateSubField(${idx},'marks',this.value)" class="w-16 border border-gray-300 rounded px-1.5 py-1 font-num text-center text-xs" /></td>
+                <td id="sub-ggp-${idx}" class="px-2 py-2 text-center font-num font-bold ${grade === 'F' ? 'text-red-600' : 'text-[#0b5d34]'}">${grade} (${gp.toFixed(1)})</td>
+                <td class="px-2 py-2 text-center"><input type="checkbox" ${s.isFourth ? 'checked' : ''} onchange="updateSubField(${idx},'isFourth',this.checked)" class="accent-[#0b5d34] w-4 h-4" /></td>
+                <td class="px-2 py-2 text-center whitespace-nowrap space-x-1">
+                  <button type="button" onclick="moveSub(${idx},-1)" class="px-1.5 py-0.5 rounded bg-gray-100 hover:bg-gray-200 border text-xs">↑</button>
+                  <button type="button" onclick="moveSub(${idx},1)" class="px-1.5 py-0.5 rounded bg-gray-100 hover:bg-gray-200 border text-xs">↓</button>
+                  <button type="button" onclick="removeSub(${idx})" class="px-1.5 py-0.5 rounded bg-red-500 hover:bg-red-600 text-white text-xs font-bold">×</button>
+                </td>
+              </tr>`;
+          }).join("");
+      recalculateSummary();
+    };
+
+    window.updateSubField = function (idx, field, val) {
+      if (!formSubjects[idx]) return;
+      if (field === "marks") {
+        const num = Math.min(100, Math.max(0, Number(val) || 0));
+        formSubjects[idx].marks = num;
+        const { grade, gp } = getGradeGP(num);
+        const cell = document.getElementById(`sub-ggp-${idx}`);
+        if (cell) {
+          cell.textContent = `${grade} (${gp.toFixed(1)})`;
+          cell.className = `px-2 py-2 text-center font-num font-bold ${grade === 'F' ? 'text-red-600' : 'text-[#0b5d34]'}`;
+        }
+      } else {
+        formSubjects[idx][field] = val;
+      }
+      recalculateSummary();
+    };
+
+    window.moveSub = function (idx, dir) {
+      const target = idx + dir;
+      if (target < 0 || target >= formSubjects.length) return;
+      [formSubjects[idx], formSubjects[target]] = [formSubjects[target], formSubjects[idx]];
+      renderEditableSubjects();
+    };
+
+    window.removeSub = function (idx) {
+      formSubjects.splice(idx, 1);
+      renderCatalogCheckboxes();
+      renderEditableSubjects();
+    };
+
+    window.recalculateSummary = function () {
+      const sum = computeSummary(formSubjects, document.getElementById("inStatusOverride").value);
+      document.getElementById("liveGpa").textContent = sum.gpa;
+      document.getElementById("liveGrade").textContent = sum.grade;
+      document.getElementById("liveTotalMarks").textContent = sum.totalMarks;
+      document.getElementById("liveStatus").textContent = sum.status;
+    };
+
+    window.resetAdminForm = function () {
+      document.getElementById("adminResultForm").reset();
+      document.getElementById("editingDocId").value = "";
+      document.getElementById("submitFormTitle").textContent = "নতুন রেজাল্ট সাবমিট করুন";
+      document.getElementById("submitResultBtn").textContent = "রেজাল্ট সাবমিট ও প্রকাশ করুন";
+      document.getElementById("inPublished").checked = true;
+      formSubjects = [
+        { code: "101", name: "বাংলা ১ম পত্র", marks: 80, isFourth: false },
+        { code: "102", name: "বাংলা ২য় পত্র", marks: 80, isFourth: false },
+        { code: "107", name: "ইংরেজি ১ম পত্র", marks: 80, isFourth: false },
+        { code: "108", name: "ইংরেজি ২য় পত্র", marks: 80, isFourth: false },
+        { code: "275", name: "তথ্য ও যোগাযোগ প্রযুক্তি (ICT)", marks: 80, isFourth: false }
+      ];
+      renderCatalogCheckboxes();
+      renderEditableSubjects();
+    };
+
+    window.openNewResultForm = function () {
+      resetAdminForm();
+      switchAdminTab("submit");
+    };
+
+    document.getElementById("adminResultForm").addEventListener("submit", async (e) => {
+      e.preventDefault();
+      const exam = document.getElementById("inExam").value;
+      const year = document.getElementById("inYear").value;
+      const board = document.getElementById("inBoard").value;
+      const roll = document.getElementById("inRoll").value.trim();
+      const reg = document.getElementById("inReg").value.trim();
+      const existingId = document.getElementById("editingDocId").value;
+      const docId = existingId || buildResultDocId(exam, year, board, roll, reg);
+      const override = document.getElementById("inStatusOverride").value;
+      const sum = computeSummary(formSubjects, override);
+
+      const payload = {
+        id: docId, exam, year, board,
+        group: document.getElementById("inGroup").value,
+        roll, reg,
+        name: document.getElementById("inName").value.trim(),
+        fatherName: document.getElementById("inFather").value.trim(),
+        motherName: document.getElementById("inMother").value.trim(),
+        institute: document.getElementById("inInstitute").value.trim(),
+        statusOverride: override, status: sum.status, gpa: sum.gpa, grade: sum.grade, totalMarks: sum.totalMarks,
+        published: document.getElementById("inPublished").checked,
+        subjects: formSubjects
+      };
+
+      try {
+        if (useCloud && db) {
+          await setDoc(doc(db, "artifacts", appId, "public", "data", "results", docId), payload);
+        } else {
+          const i = allResults.findIndex((r) => r.id === docId);
+          if (i >= 0) allResults[i] = payload;
+          else allResults.unshift(payload);
+          saveLocalFallback();
+        }
+        showStatusBanner(existingId ? "রেজাল্ট সফলভাবে আপডেট হয়েছে।" : "নতুন রেজাল্ট সফলভাবে সাবমিট ও সংরক্ষিত হয়েছে।");
+        resetAdminForm();
+      } catch (err) {
+        console.error("Save error:", err);
+        showStatusBanner("Firestore-এ সেভ করতে সমস্যা হয়েছে। Admin Login → Cloud Email Sign-In দিয়ে সাইন-ইন করুন।");
+      }
+    });
+
+    window.renderAdminList = function () {
+      const q = (document.getElementById("filterSearch").value || "").toLowerCase();
+      const fExam = document.getElementById("filterExam").value;
+      const fYear = document.getElementById("filterYear").value;
+      const fBoard = document.getElementById("filterBoard").value;
+
+      const filtered = allResults.filter((r) =>
+        (!q || String(r.roll).toLowerCase().includes(q) || String(r.name).toLowerCase().includes(q)) &&
+        (fExam === "ALL" || r.exam === fExam) &&
+        (fYear === "ALL" || String(r.year) === fYear) &&
+        (fBoard === "ALL" || r.board === fBoard)
+      );
+
+      const tbody = document.getElementById("adminResultsListBody");
+      if (filtered.length === 0) {
+        tbody.innerHTML = `<tr><td colspan="6" class="text-center py-6 text-gray-500">কোনো ফলাফল পাওয়া যায়নি।</td></tr>`;
+        return;
+      }
+
+      tbody.innerHTML = filtered.map((r) => `
+        <tr class="hover:bg-gray-50">
+          <td class="px-3 py-2.5 font-num font-bold">${esc(r.exam)}<br/><span class="text-gray-500 font-normal">${esc(r.year)}</span></td>
+          <td class="px-3 py-2.5 font-num">${esc(r.roll)} /<br/><span class="text-gray-500 text-xs">${esc(r.reg)}</span></td>
+          <td class="px-3 py-2.5"><span class="font-bold text-gray-900">${esc(r.name)}</span><br/><span class="text-xs text-gray-500">${esc(r.board)} • ${esc(r.group)}</span></td>
+          <td class="px-3 py-2.5 font-num font-bold ${r.status === 'PASSED' ? 'text-[#0b5d34]' : 'text-red-600'}">${esc(r.gpa)}<br/><span class="text-xs">(${esc(r.status)})</span></td>
+          <td class="px-3 py-2.5">
+            <span class="px-2 py-0.5 rounded text-xs font-bold ${r.published !== false ? 'bg-emerald-100 text-emerald-800' : 'bg-gray-200 text-gray-700'}">
+              ${r.published !== false ? 'Published' : 'Draft'}
+            </span>
+          </td>
+          <td class="px-3 py-2.5 text-right whitespace-nowrap space-x-1">
+            <button onclick="editResult('${esc(r.id)}')" class="px-2.5 py-1 rounded bg-amber-400 hover:bg-amber-500 text-amber-950 font-bold text-xs">Edit</button>
+            <button onclick="viewResult('${esc(r.id)}')" class="px-2.5 py-1 rounded border border-gray-300 bg-white hover:bg-gray-100 text-gray-800 font-bold text-xs">View Sheet</button>
+            <button onclick="togglePublish('${esc(r.id)}')" class="px-2.5 py-1 rounded border border-emerald-300 bg-emerald-50 hover:bg-emerald-100 text-[#0b5d34] font-bold text-xs">${r.published !== false ? 'Draft' : 'Publish'}</button>
+            <button onclick="deleteResult('${esc(r.id)}')" class="px-2.5 py-1 rounded bg-red-600 hover:bg-red-700 text-white font-bold text-xs">Delete</button>
+          </td>
+        </tr>`).join("");
+    };
+
+    window.viewResult = function (id) {
+      const r = allResults.find((x) => x.id === id);
+      if (r) renderTranscript(r);
+    };
+
+    window.editResult = function (id) {
+      const r = allResults.find((x) => x.id === id);
+      if (!r) return;
+      document.getElementById("editingDocId").value = r.id;
+      document.getElementById("submitFormTitle").textContent = "রেজাল্ট এডিট ও আপডেট করুন";
+      document.getElementById("submitResultBtn").textContent = "আপডেট সেভ করুন";
+      document.getElementById("inExam").value = r.exam;
+      document.getElementById("inYear").value = r.year;
+      document.getElementById("inBoard").value = r.board;
+      document.getElementById("inGroup").value = r.group;
+      document.getElementById("inRoll").value = r.roll;
+      document.getElementById("inReg").value = r.reg;
+      document.getElementById("inName").value = r.name;
+      document.getElementById("inFather").value = r.fatherName || "";
+      document.getElementById("inMother").value = r.motherName || "";
+      document.getElementById("inInstitute").value = r.institute || "";
+      document.getElementById("inStatusOverride").value = r.statusOverride || "AUTO";
+      document.getElementById("inPublished").checked = r.published !== false;
+      formSubjects = JSON.parse(JSON.stringify(r.subjects || []));
+      renderCatalogCheckboxes();
+      renderEditableSubjects();
+      switchAdminTab("submit");
+    };
+
+    window.togglePublish = async function (id) {
+      const r = allResults.find((x) => x.id === id);
+      if (!r) return;
+      r.published = r.published === false;
+      if (useCloud && db) await setDoc(doc(db, "artifacts", appId, "public", "data", "results", id), r);
+      else { saveLocalFallback(); renderAdminList(); }
+      showStatusBanner(r.published ? "ফলাফল পাবলিকলি প্রকাশিত হয়েছে।" : "ফলাফল ড্রাফটে সরানো হয়েছে।");
+    };
+
+    window.deleteResult = function (id) {
+      if (!window.confirm("আপনি কি নিশ্চিতভাবে এই ফলাফলটি মুছে ফেলতে চান?")) return;
+      (async () => {
+        if (useCloud && db) await deleteDoc(doc(db, "artifacts", appId, "public", "data", "results", id));
+        else { allResults = allResults.filter((x) => x.id !== id); saveLocalFallback(); renderAdminList(); }
+        showStatusBanner("ফলাফল মুছে ফেলা হয়েছে।");
+      })();
+    };
+
+    window.exportJSON = function () {
+      const blob = new Blob([JSON.stringify(allResults, null, 2)], { type: "application/json" });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement("a");
+      a.href = url;
+      a.download = `bd_results_backup_${new Date().toISOString().slice(0,10)}.json`;
+      a.click();
+      URL.revokeObjectURL(url);
+    };
+
+    window.exportCSV = function () {
+      const headers = ["id","exam","year","board","group","roll","reg","name","fatherName","motherName","institute","status","gpa","totalMarks","published"];
+      const rows = allResults.map((r) => headers.map((h) => `"${String(r[h] ?? "").replace(/"/g,'""')}"`).join(","));
+      const blob = new Blob([[headers.join(","), ...rows].join("\n")], { type: "text/csv;charset=utf-8;" });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement("a");
+      a.href = url;
+      a.download = `bd_results_backup_${new Date().toISOString().slice(0,10)}.csv`;
+      a.click();
+      URL.revokeObjectURL(url);
+    };
+
+    window.importJSON = function (event) {
+      const file = event.target.files[0];
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = async (ev) => {
+        try {
+          const data = JSON.parse(ev.target.result);
+          if (!Array.isArray(data)) throw new Error("Invalid JSON array");
+          for (const item of data) {
+            if (!item.id) continue;
+            if (useCloud && db) await setDoc(doc(db, "artifacts", appId, "public", "data", "results", item.id), item);
+            else {
+              const i = allResults.findIndex((r) => r.id === item.id);
+              if (i >= 0) allResults[i] = item;
+              else allResults.push(item);
+            }
+          }
+          if (!useCloud) { saveLocalFallback(); renderAdminList(); }
+          showStatusBanner(`${data.length}টি রেজাল্ট সফলভাবে ইম্পোর্ট হয়েছে।`);
+        } catch (_) {
+          showStatusBanner("JSON ফাইলটি সঠিক নয়!");
+        }
+      };
+      reader.readAsText(file);
+    };
+
+    document.getElementById("changePinForm").addEventListener("submit", async (e) => {
+      e.preventDefault();
+      const oldPin = document.getElementById("oldPinInput").value.trim();
+      const newPin = document.getElementById("newPinInput").value.trim();
+      const confirmPin = document.getElementById("confirmPinInput").value.trim();
+      const err = document.getElementById("pinChangeError");
+      if (oldPin !== adminPin) { err.textContent = "বর্তমান PIN সঠিক নয়!"; err.classList.remove("hidden"); return; }
+      if (newPin !== confirmPin) { err.textContent = "নতুন PIN দুটি মিলছে না!"; err.classList.remove("hidden"); return; }
+      err.classList.add("hidden");
+      adminPin = newPin;
+      if (useCloud && db) await setDoc(doc(db, "artifacts", appId, "public", "data", "settings", "config"), { adminPin: newPin });
+      else saveLocalFallback();
+      document.getElementById("changePinForm").reset();
+      showStatusBanner("অ্যাডমিন PIN সফলভাবে পরিবর্তন হয়েছে।");
+    });
+
+    function esc(val) {
+      return String(val ?? "")
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;")
+        .replace(/"/g, "&quot;")
+        .replace(/'/g, "&#39;");
+    }
+
+    generateCaptcha();
+    resetAdminForm();
+    initFirebase();
+  </script>
+</body>
+</html>
+```
