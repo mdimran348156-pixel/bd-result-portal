@@ -4,7 +4,7 @@ Bangladesh education board
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>শিক্ষা বোর্ড বাংলাদেশ — পাবলিক রেজাল্ট পোর্টাল</title>
+  <title>শিক্ষা বোর্ড বাংলাদেশ WEB BASED RESULT PUBLICATION SYSTEM FOR EDUCATION BOARD</title>
 
   <!-- Google Fonts: Hind Siliguri (Bengali) & Inter (English / Numbers) -->
   <link rel="preconnect" href="https://fonts.googleapis.com" />
@@ -182,6 +182,7 @@ Bangladesh education board
               <option value="HSC">HSC / আলিম / সমমান</option>
               <option value="SSC">SSC / দাখিল / সমমান</option>
               <option value="JSC">JSC / জেডিসি</option>
+              <option value="UNIVERSITY">University / অনার্স / ডিগ্রি (কাস্টম)</option>
             </select>
           </div>
 
@@ -352,6 +353,7 @@ Bangladesh education board
                 <option value="HSC">HSC</option>
                 <option value="SSC">SSC</option>
                 <option value="JSC">JSC</option>
+                <option value="UNIVERSITY">UNIVERSITY</option>
               </select>
             </div>
             <div>
@@ -422,7 +424,7 @@ Bangladesh education board
               <input type="text" id="inMother" placeholder="মাতার নাম" class="w-full rounded-lg border border-gray-300 px-3 py-2 text-sm" />
             </div>
             <div class="sm:col-span-2">
-              <label class="block text-xs font-bold text-gray-700 mb-1">প্রতিষ্ঠান / কলেজের নাম</label>
+              <label class="block text-xs font-bold text-gray-700 mb-1">প্রতিষ্ঠান / কলেজ / বিশ্ববিদ্যালয়ের নাম</label>
               <input type="text" id="inInstitute" placeholder="প্রতিষ্ঠানের নাম" class="w-full rounded-lg border border-gray-300 px-3 py-2 text-sm" />
             </div>
           </div>
@@ -433,6 +435,12 @@ Bangladesh education board
               <button type="button" onclick="applyPreset('HSC_SCIENCE')" class="px-2.5 py-1.5 rounded-lg bg-[#0b5d34] hover:bg-[#064424] text-white text-xs font-bold">HSC Science</button>
               <button type="button" onclick="applyPreset('HSC_HUMANITIES')" class="px-2.5 py-1.5 rounded-lg bg-[#0b5d34] hover:bg-[#064424] text-white text-xs font-bold">HSC Humanities</button>
               <button type="button" onclick="applyPreset('HSC_BUSINESS')" class="px-2.5 py-1.5 rounded-lg bg-[#0b5d34] hover:bg-[#064424] text-white text-xs font-bold">HSC Business</button>
+              <button type="button" onclick="applyPreset('ALIM_GENERAL')" class="px-2.5 py-1.5 rounded-lg bg-emerald-700 hover:bg-emerald-800 text-white text-xs font-bold">Alim General (মাদ্রাসা)</button>
+              <button type="button" onclick="applyPreset('ALIM_SCIENCE')" class="px-2.5 py-1.5 rounded-lg bg-emerald-700 hover:bg-emerald-800 text-white text-xs font-bold">Alim Science (মাদ্রাসা)</button>
+              <button type="button" onclick="applyPreset('ALIM_MUJAWWID')" class="px-2.5 py-1.5 rounded-lg bg-emerald-700 hover:bg-emerald-800 text-white text-xs font-bold">Alim Mujawwid (মাদ্রাসা)</button>
+              <button type="button" onclick="applyPreset('DAKHIL_GENERAL')" class="px-2.5 py-1.5 rounded-lg bg-emerald-700 hover:bg-emerald-800 text-white text-xs font-bold">Dakhil General (মাদ্রাসা)</button>
+              <button type="button" onclick="applyPreset('DAKHIL_SCIENCE')" class="px-2.5 py-1.5 rounded-lg bg-emerald-700 hover:bg-emerald-800 text-white text-xs font-bold">Dakhil Science (মাদ্রাসা)</button>
+              <button type="button" onclick="applyPreset('TECH_VOC')" class="px-2.5 py-1.5 rounded-lg bg-teal-700 hover:bg-teal-800 text-white text-xs font-bold">Technical / Vocational</button>
               <button type="button" onclick="applyPreset('SSC_SCIENCE')" class="px-2.5 py-1.5 rounded-lg bg-[#0b5d34] hover:bg-[#064424] text-white text-xs font-bold">SSC Science</button>
               <button type="button" onclick="applyPreset('SSC_HUMANITIES')" class="px-2.5 py-1.5 rounded-lg bg-[#0b5d34] hover:bg-[#064424] text-white text-xs font-bold">SSC Humanities</button>
               <button type="button" onclick="applyPreset('SSC_BUSINESS')" class="px-2.5 py-1.5 rounded-lg bg-[#0b5d34] hover:bg-[#064424] text-white text-xs font-bold">SSC Business</button>
@@ -511,6 +519,7 @@ Bangladesh education board
             <option value="HSC">HSC</option>
             <option value="SSC">SSC</option>
             <option value="JSC">JSC</option>
+            <option value="UNIVERSITY">UNIVERSITY</option>
           </select>
           <select id="filterYear" onchange="renderAdminList()" class="rounded-lg border border-gray-300 px-3 py-2 text-sm font-num">
             <option value="ALL">সকল বছর</option>
@@ -677,6 +686,26 @@ Bangladesh education board
       { code: "107", name: "ইংরেজি ১ম পত্র" },
       { code: "108", name: "ইংরেজি ২য় পত্র" },
       { code: "275", name: "তথ্য ও যোগাযোগ প্রযুক্তি (ICT)" },
+      { code: "201", name: "কুরআন মাজিদ" },
+      { code: "202", name: "হাদিস ও উসুলুল হাদিস" },
+      { code: "203", name: "আল-ফিকহ ১ম পত্র" },
+      { code: "204", name: "আল-ফিকহ ২য় পত্র" },
+      { code: "205", name: "আরবি ১ম পত্র" },
+      { code: "206", name: "আরবি ২য় পত্র" },
+      { code: "207", name: "বালাগাত ও মানতিক" },
+      { code: "209", name: "ইসলামের ইতিহাস" },
+      { code: "212", name: "তাজভীদ ও কিরাত" },
+      { code: "215", name: "উসুলুল ফিকহ" },
+      { code: "218", name: "মাতান ও শরাহ (আরবি সাহিত্য)" },
+      { code: "221", name: "দাখিল কুরআন মাজিদ ও তাজভীদ" },
+      { code: "222", name: "দাখিল হাদিস শরীফ ও উসুলুল হাদিস" },
+      { code: "223", name: "দাখিল আকাইদ ও ফিকহ" },
+      { code: "224", name: "দাখিল আরবি ১ম পত্র" },
+      { code: "225", name: "দাখিল আরবি ২য় পত্র" },
+      { code: "301", name: "ভোকেশনাল বাংলা" },
+      { code: "302", name: "ভোকেশনাল ইংরেজি" },
+      { code: "303", name: "ভোকেশনাল গণিত" },
+      { code: "304", name: "কম্পিউটার ও তথ্য প্রযুক্তি (টেকনিক্যাল)" },
       { code: "174", name: "পদার্থবিজ্ঞান ১ম পত্র" },
       { code: "175", name: "পদার্থবিজ্ঞান ২য় পত্র" },
       { code: "176", name: "রসায়ন ১ম পত্র" },
@@ -699,13 +728,21 @@ Bangladesh education board
       { code: "152", name: "ব্যবসায় উদ্যোগ" },
       { code: "153", name: "ফিন্যান্স ও ব্যাংকিং" },
       { code: "150", name: "বাংলাদেশ ও বিশ্বপরিচয়" },
-      { code: "127", name: "সাধারণ বিজ্ঞান" }
+      { code: "127", name: "সাধারণ বিজ্ঞান" },
+      { code: "134", name: "তথ্য ও যোগাযোগ প্রযুক্তি (SSC/দাখিল)" },
+      { code: "154", name: "গার্হস্থ্য বিজ্ঞান" }
     ];
 
     const PRESETS = {
       HSC_SCIENCE: ["101","102","107","108","275","174","175","176","177","178","179","265"],
       HSC_HUMANITIES: ["101","102","107","108","275","121","269","117","267"],
       HSC_BUSINESS: ["101","102","107","108","275","146","152","153"],
+      ALIM_GENERAL: ["201","202","203","204","205","206","101","107","275","207","209","215"],
+      ALIM_SCIENCE: ["201","202","205","206","101","107","275","174","175","176","177","178","179","265"],
+      ALIM_MUJAWWID: ["201","202","205","206","212","218","101","107","275","209"],
+      DAKHIL_GENERAL: ["221","222","223","224","225","101","107","109","150","134"],
+      DAKHIL_SCIENCE: ["221","222","223","224","225","101","107","109","136","137","138","134"],
+      TECH_VOC: ["301","302","303","304","150"],
       SSC_SCIENCE: ["101","102","107","108","109","136","137","138","126"],
       SSC_HUMANITIES: ["101","102","107","108","109","127","117","269","239"],
       SSC_BUSINESS: ["101","102","107","108","109","146","152","153","127"],
